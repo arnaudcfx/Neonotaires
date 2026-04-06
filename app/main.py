@@ -1,4 +1,4 @@
-"""Gestion des Dossiers — Étude Notariale.
+"""Gestion des dossiers — Étude Notariale.
 Single scrollable card list: every dossier is fully visible and editable inline.
 """
 import tkinter as tk
@@ -8,10 +8,12 @@ from datetime import date
 from tkinter import ttk, messagebox
 
 import data as D
-from detail import CreateDossierDialog, DossierCard, ScrollableFrame
+from detail import AppleCardFrame, CreateDossierDialog, DossierCard, RoundedChip, ScrollableFrame
 from theme import C, Fs, apply_theme, current_theme_mode
 
-SETTINGS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+SETTINGS_FILE = os.path.join(_APP_DIR, "settings.json")
+APP_ICON_PNG = os.path.join(_APP_DIR, "neo-notaires-icon.png")
 
 
 def _load_theme_mode() -> str:
@@ -59,9 +61,16 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self._theme_mode = apply_theme(_load_theme_mode())
-        self.title("Gestion des Dossiers — Étude Notariale")
+        self.title("Gestion des dossiers — Étude Notariale")
         self.configure(bg=C["bg"])
         self.minsize(900, 560)
+        self._app_icon_img = None
+        if os.path.isfile(APP_ICON_PNG):
+            try:
+                self._app_icon_img = tk.PhotoImage(file=APP_ICON_PNG)
+                self.iconphoto(True, self._app_icon_img)
+            except tk.TclError:
+                self._app_icon_img = None
 
         self._dossiers: list[D.Dossier] = D.load()
         _configure_styles(self)
@@ -74,7 +83,9 @@ class App(tk.Tk):
         self._sort_col: str = "date_ouv"
         self._sort_dir: str = "desc"
         self._filter:   str = ""
-        self._sort_hdr_lbls: dict[str, tk.Label] = {}
+        self._sort_hdr_lbls: dict[str, tk.Widget] = {}
+        self._sort_columns: list[tuple[str, str]] = []
+        self._sort_hdr_wrap: tk.Frame | None = None
         # Liste / rail : actifs | signes | surveiller | corbeille
         self._liste_cat: str = "actifs"
         self._rail_rows: dict[str, dict] = {}
@@ -109,7 +120,7 @@ class App(tk.Tk):
         # Left: app title
         left = tk.Frame(hdr, bg=C["hdr"])
         left.pack(side="left", padx=32)
-        tk.Label(left, text="Gestion des Dossiers",
+        tk.Label(left, text="Gestion des dossiers",
                  font=Fs["title"], bg=C["hdr"], fg=C["hdr_fg"]).pack(anchor="w")
         tk.Label(left, text="Système de suivi notarial",
                  font=Fs["sm"], bg=C["hdr"], fg=C["fg_m"]).pack(anchor="w")
@@ -167,10 +178,9 @@ class App(tk.Tk):
         main = tk.Frame(wrap, bg=C["bg"])
         main.pack(side="left", fill="both", expand=True)
 
-        hdr = tk.Frame(main, bg=C["row_a"], height=38)
-        hdr.pack(fill="x")
-        hdr.pack_propagate(False)
-        tk.Frame(hdr, bg=C["brd"], height=1).pack(fill="x", side="bottom")
+        hdr_card = AppleCardFrame(main, bg=C["bg"], card_bg=C["row_a"], radius=10, outline_color=C["brd"])
+        hdr_card.pack(fill="x", padx=12, pady=(8, 0))
+        hdr = hdr_card.inner
 
         columns = [
             ("Parties", "parties"),
@@ -179,15 +189,9 @@ class App(tk.Tk):
             ("Date signature", "date_sig"),
             ("Date d'ouverture", "date_ouv"),
         ]
-        for title, key in columns:
-            lbl = tk.Label(
-                hdr, text=title, font=Fs["sm"], bg=C["row_a"], fg=C["fg_m"],
-                cursor="hand2", padx=10, pady=6,
-                highlightthickness=1, highlightbackground=C["row_a"]
-            )
-            lbl.pack(side="left")
-            lbl.bind("<Button-1>", lambda _, k=key: self._on_sort_click(k))
-            self._sort_hdr_lbls[key] = lbl
+        self._sort_columns = columns
+        self._sort_hdr_wrap = tk.Frame(hdr, bg=C["row_a"])
+        self._sort_hdr_wrap.pack(fill="x", padx=8, pady=4)
 
         self._refresh_sort_header()
 
@@ -459,31 +463,42 @@ class App(tk.Tk):
         self._rebuild_cards()
 
     def _refresh_sort_header(self):
-        names = {
-            "parties": "Parties",
-            "objet": "Objet",
-            "date_limite": "Date limite",
-            "date_sig": "Date signature",
-            "date_ouv": "Date d'ouverture",
-        }
-        for col, lbl in self._sort_hdr_lbls.items():
-            if col == self._sort_col:
-                arrow = "↓" if self._sort_dir == "desc" else "↑"
-                lbl.configure(
-                    text=f"{names[col]} {arrow}",
-                    fg=C["acc"],
-                    font=Fs["bold"],
+        if self._sort_hdr_wrap is None:
+            return
+        for w in self._sort_hdr_wrap.winfo_children():
+            w.destroy()
+        self._sort_hdr_lbls.clear()
+
+        for title, key in self._sort_columns:
+            selected = key == self._sort_col
+            arrow = (" ↓" if self._sort_dir == "desc" else " ↑") if selected else ""
+            if selected:
+                w = RoundedChip(
+                    self._sort_hdr_wrap,
+                    text=f"{title}{arrow}",
                     bg=C["acc_l"],
-                    highlightbackground=C["acc"],
+                    fg=C["acc"],
+                    brd=C["acc"],
+                    is_sel=True,
+                    command=lambda k=key: self._on_sort_click(k),
+                    radius=11,
+                    font=Fs["bold"],
                 )
+                w.pack(side="left", padx=(0, 8), pady=2)
             else:
-                lbl.configure(
-                    text=names[col],
-                    fg=C["fg_m"],
+                w = tk.Label(
+                    self._sort_hdr_wrap,
+                    text=title,
                     font=Fs["sm"],
                     bg=C["row_a"],
-                    highlightbackground=C["row_a"],
+                    fg=C["fg_m"],
+                    cursor="hand2",
+                    padx=8,
+                    pady=6,
                 )
+                w.pack(side="left", padx=(0, 8), pady=2)
+                w.bind("<Button-1>", lambda _e, k=key: self._on_sort_click(k))
+            self._sort_hdr_lbls[key] = w
 
     # ── Helpers ───────────────────────────────────────────────────────────────
 

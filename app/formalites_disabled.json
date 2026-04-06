@@ -4,5 +4,10 @@
     "label": "Renseignement syndic avant compromis",
     "date_column": "Date de réalisation",
     "expiry_days": 180
+  },
+  "bdes": {
+    "label": "BDES",
+    "date_column": "Date de réalisation",
+    "expiry_days": 335
   }
 }

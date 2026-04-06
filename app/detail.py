@@ -453,10 +453,104 @@ def _field(parent, label: str, bg=None):
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# FormalitesWidget
+# Formalité bubble shell (mode lecture) — cercle ou pilule
+# ═══════════════════════════════════════════════════════════════════════════════
+
+class FormaliteBubbleCard(tk.Frame):
+    """Mode lecture : fond circulaire (circular=True) ou pilule. Sans contour si outline_color est None."""
+
+    def __init__(
+        self,
+        parent,
+        card_bg: str,
+        outline_color: str | None = None,
+        inner_pad: tuple[int, int] = (16, 14),
+        circular: bool = False,
+        **kw,
+    ):
+        bg = parent.cget("bg")
+        super().__init__(parent, bg=bg, **kw)
+        self.card_bg = card_bg
+        self.outline_color = outline_color if outline_color is not None else ""
+        self._inner_pad = inner_pad
+        self._circular = circular
+        self._measure_target: tk.Widget | None = None
+        self.canvas = tk.Canvas(self, bg=bg, highlightthickness=0)
+        self.canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        self.inner = tk.Frame(self, bg=card_bg)
+        px, py = inner_pad
+        if circular:
+            # Pas de fill : inner ne couvre que le contenu centré, pas le carré entier (sinon carré coloré ou masque du disque).
+            self.inner.place(relx=0.5, rely=0.5, anchor="center")
+        else:
+            self.inner.pack(fill="both", expand=True, padx=px, pady=py)
+        self.bind("<Configure>", self._on_resize)
+        if circular:
+            self.pack_propagate(False)
+            self.configure(width=96, height=96)
+
+    def set_measure_target(self, w: tk.Widget) -> None:
+        """Widget dont la taille requise définit le diamètre du cercle (ex. colonne de textes)."""
+        self._measure_target = w
+
+    def snap_circle(self) -> None:
+        if not self._circular:
+            return
+        self.update_idletasks()
+        px, py = self._inner_pad
+        tgt = self._measure_target
+        if tgt is not None:
+            iw = max(tgt.winfo_reqwidth(), 1)
+            ih = max(tgt.winfo_reqheight(), 1)
+        else:
+            iw = max(self.inner.winfo_reqwidth(), 1)
+            ih = max(self.inner.winfo_reqheight(), 1)
+        side = max(iw + 2 * px + 28, ih + 2 * py + 28, 88)
+        side = min(int(side), 240)
+        self.configure(width=side, height=side)
+        self._on_resize(type("_E", (), {"width": side, "height": side})())
+
+    def _rounded_poly(self, x1, y1, x2, y2, radius: int):
+        r = min(radius, (y2 - y1) // 2, (x2 - x1) // 2)
+        r = max(4, r)
+        return [
+            x1 + r, y1, x1 + r, y1, x2 - r, y1, x2 - r, y1,
+            x2, y1, x2, y1 + r, x2, y1 + r, x2, y2 - r, x2, y2 - r,
+            x2, y2, x2 - r, y2, x2 - r, y2, x1 + r, y2, x1 + r, y2,
+            x1, y2, x1, y2 - r, x1, y2 - r, x1, y1 + r, x1, y1 + r, x1, y1,
+        ]
+
+    def _on_resize(self, e):
+        w, h = e.width, e.height
+        if w < 12 or h < 12:
+            return
+        self.canvas.delete("all")
+        oc = self.outline_color
+        ow = 1 if oc else 0
+        if self._circular:
+            m = min(w - 4, h - 4)
+            x0 = 2 + (w - 4 - m) // 2
+            y0 = 2 + (h - 4 - m) // 2
+            self.canvas.create_oval(x0, y0, x0 + m, y0 + m, fill=self.card_bg, outline=oc, width=ow)
+        else:
+            ih = h - 4
+            r = max(8, min(ih // 2, (w - 4) // 2))
+            pts = self._rounded_poly(1, 1, w - 2, h - 2, r)
+            self.canvas.create_polygon(pts, fill=self.card_bg, outline=oc, width=ow, smooth=True)
+
+    def set_style(self, fill: str, outline: str):
+        self.card_bg = fill
+        self.outline_color = outline
+        self.inner.configure(bg=fill)
+        self._on_resize(type("_E", (), {"width": self.winfo_width(), "height": self.winfo_height()})())
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FormalitesWidget (édition — tableau classique)
 # ═══════════════════════════════════════════════════════════════════════════════
 
 class FormalitesWidget(tk.Frame):
+    """Édition des formalités en grille (dates + suppression). La lecture utilise des bulles."""
 
     _DOT = {
         "none":    ("#9CA3AF", "—"),
@@ -994,80 +1088,166 @@ class DossierCard(AppleCardFrame):
             anchor="w", justify="left", wraplength=760,
         ).pack(fill="x", anchor="w", pady=(6, 0))
 
+    def _remove_formality_from_view(self, key: str):
+        ok = messagebox.askyesno(
+            "Supprimer la formalité",
+            "Supprimer cette formalité ?\n\n"
+            "Elle sera retirée de tous les nouveaux dossiers.",
+            parent=self.winfo_toplevel(),
+        )
+        if not ok:
+            return
+        if D.remove_formalite(key):
+            self._dossier.formalites = D._fix_formalites(self._dossier.formalites)
+            self._on_change()
+            self._render()
+
     def _fill_content_view(self):
         d = self._dossier
-        c = C["card"]
+        view_bg = C["card"]
 
-        op_line = tk.Frame(self._content, bg=c)
+        op_line = tk.Frame(self._content, bg=view_bg)
         op_line.pack(fill="x", pady=(12, 0))
-        tk.Label(op_line, text="Opération immobilière :", font=Fs["sm"], bg=c, fg=C["fg_m"]).pack(side="left")
-        tk.Label(op_line, text=" Oui" if d.operation_immo else " Non", font=Fs["sec"], bg=c, fg=C["fg"]).pack(side="left")
+        tk.Label(op_line, text="Opération immobilière :", font=Fs["sm"], bg=view_bg, fg=C["fg_m"]).pack(side="left")
+        tk.Label(op_line, text=" Oui" if d.operation_immo else " Non", font=Fs["sec"], bg=view_bg, fg=C["fg"]).pack(side="left")
 
         # Formalités | Commentaires (deux colonnes)
-        split = tk.Frame(self._content, bg=c)
+        split = tk.Frame(self._content, bg=view_bg)
         split.pack(fill="both", expand=True, pady=(20, 0))
         split.columnconfigure(0, weight=1, uniform="view_fc")
         split.columnconfigure(1, weight=1, uniform="view_fc")
 
-        left = tk.Frame(split, bg=c)
+        left = tk.Frame(split, bg=view_bg)
         left.grid(row=0, column=0, sticky="nsew", padx=(0, 14))
-        right = tk.Frame(split, bg=c)
+        right = tk.Frame(split, bg=view_bg)
         right.grid(row=0, column=1, sticky="nsew", padx=(14, 0))
 
-        tk.Label(left, text="FORMALITÉS", font=Fs["bold"], bg=c, fg=C["acc"]).pack(anchor="w", pady=(0, 8))
-        formalites_box = AppleCardFrame(left, bg=c, card_bg=C["card"], radius=12, outline_color=C["brd"])
-        formalites_box.pack(fill="both", expand=True)
-        formalites_inner = formalites_box.inner
+        tk.Label(left, text="FORMALITÉS", font=Fs["bold"], bg=view_bg, fg=C["acc"]).pack(anchor="w", pady=(0, 6))
+        formalites_view_box = AppleCardFrame(
+            left, bg=view_bg, card_bg=C["card"], radius=12, outline_color=C["brd"],
+        )
+        formalites_view_box.pack(fill="both", expand=True, anchor="nw")
+        fvi = formalites_view_box.inner
+
+        top_f = tk.Frame(fvi, bg=C["row_h"], height=34)
+        top_f.pack(fill="x")
+        top_f.pack_propagate(False)
+        tk.Label(
+            top_f, text="Synthèse des formalités", font=Fs["sm"],
+            bg=C["row_h"], fg=C["fg_m"],
+        ).pack(side="left", padx=12)
+
         if d.operation_immo:
             row_style = {
                 "ok":      {"bg": C["ok_bg"],   "fg": C["ok"],   "status": "OK"},
-                "warn":    {"bg": C["warn_bg"], "fg": C["warn"], "status": "A surveiller"},
+                "warn":    {"bg": C["warn_bg"], "fg": C["warn"], "status": "À surveiller"},
                 "expired": {"bg": C["err_bg"],  "fg": C["err"],  "status": "Expiré"},
-                "none":    {"bg": C["row_a"],   "fg": C["fg_l"], "status": "Non renseigné"},
+                "none":    {"bg": C["row_a"],   "fg": C["fg_l"], "status": "—"},
             }
-            table = tk.Frame(formalites_inner, bg=C["card"])
-            table.pack(fill="both", expand=True)
-            table.columnconfigure(0, weight=2, minsize=160)
-            table.columnconfigure(1, weight=1, minsize=120)
-            table.columnconfigure(2, weight=1, minsize=140)
 
-            tk.Label(table, text="Formalité", font=Fs["bold"], bg=C["row_h"], fg=C["fg_m"], anchor="w").grid(
-                row=0, column=0, sticky="ew", padx=(12, 8), pady=8,
-            )
-            tk.Label(table, text="Date réal./réception", font=Fs["bold"], bg=C["row_h"], fg=C["fg_m"], anchor="w").grid(
-                row=0, column=1, sticky="ew", padx=8, pady=8,
-            )
-            tk.Label(table, text="Statut", font=Fs["bold"], bg=C["row_h"], fg=C["fg_m"], anchor="w").grid(
-                row=0, column=2, sticky="ew", padx=8, pady=8,
-            )
-            tk.Frame(table, bg=C["brd"], height=1).grid(row=1, column=0, columnspan=3, sticky="ew", padx=0, pady=0)
+            def _bind_hover_bubble(root, show_fn, hide_fn):
+                def _walk(w):
+                    w.bind("<Enter>", show_fn, add="+")
+                    w.bind("<Leave>", hide_fn, add="+")
+                    for ch in w.winfo_children():
+                        _walk(ch)
 
-            r = 2
-            for key, (label, _, _) in D.formalites_schema_for_dossier(d.formalites).items():
+                _walk(root)
+
+            bubbles_fr = tk.Frame(fvi, bg=C["card"])
+            bubbles_fr.pack(fill="both", expand=True, anchor="nw", padx=8, pady=(0, 8))
+            ncols = 4
+            for col in range(ncols):
+                bubbles_fr.columnconfigure(col, weight=0)
+
+            for idx, (key, (label, _, _)) in enumerate(D.formalites_schema_for_dossier(d.formalites).items()):
                 form = d.formalites.get(key, {})
                 ref = form.get("renouvellement") or form.get("date") or "—"
                 st = D.formalite_status(key, form)
                 style = row_style.get(st, row_style["none"])
-                bg = style["bg"]
-                tk.Label(table, text=label, font=Fs["sm"], bg=bg, fg=C["fg"], anchor="w").grid(
-                    row=r, column=0, sticky="ew", padx=(12, 8), pady=6,
-                )
-                tk.Label(table, text=ref, font=Fs["sm"], bg=bg, fg=C["fg_m"], anchor="w").grid(
-                    row=r, column=1, sticky="ew", padx=8, pady=6,
-                )
-                dot_fg, dot_ch = FormalitesWidget._DOT.get(st, FormalitesWidget._DOT["none"])
-                st_cell = tk.Frame(table, bg=bg)
-                st_cell.grid(row=r, column=2, sticky="w", padx=8, pady=6)
-                tk.Label(st_cell, text=dot_ch, font=Fs["med"], bg=bg, fg=dot_fg, anchor="w").pack(side="left")
-                tk.Label(
-                    st_cell, text=style["status"], font=Fs["sm"], bg=bg, fg=style["fg"], anchor="w",
-                ).pack(side="left", padx=(6, 0))
-                r += 1
-        else:
-            tk.Label(formalites_inner, text="Pas d’opération immobilière.", font=Fs["sm"], bg=C["card"], fg=C["fg_l"]).pack(anchor="w", padx=12, pady=12)
+                bubble_bg = style["bg"]
+                short_lbl = label if len(label) <= 22 else label[:19] + "…"
+                ref_disp = ref if len(ref) <= 14 else ref[:11] + "…"
 
-        tk.Label(right, text="COMMENTAIRES", font=Fs["bold"], bg=c, fg=C["acc"]).pack(anchor="w", pady=(0, 8))
-        box = AppleCardFrame(right, bg=c, card_bg=C["card"], radius=12, outline_color=C["brd"])
+                row_i, col_i = divmod(idx, ncols)
+                bubble = FormaliteBubbleCard(
+                    bubbles_fr,
+                    card_bg=bubble_bg,
+                    outline_color=None,
+                    inner_pad=(10, 10),
+                    circular=True,
+                )
+                bubble.grid(row=row_i, column=col_i, sticky="nw", padx=(0, 8), pady=(0, 8))
+
+                del_lbl = tk.Label(
+                    bubble, text="✕", font=Fs["sm"], bg=C["card"], fg=C["fg_l"],
+                    cursor="hand2", padx=2, pady=0,
+                )
+                del_lbl.place_forget()
+                del_lbl.bind("<Enter>", lambda _e, w=del_lbl: w.configure(fg=C["err"]))
+                del_lbl.bind("<Leave>", lambda _e, w=del_lbl: w.configure(fg=C["fg_l"]))
+                del_lbl.bind("<Button-1>", lambda _e, k=key: self._remove_formality_from_view(k))
+
+                _hide_tid = [None]
+
+                def _show_x(_e=None, x=del_lbl, tref=_hide_tid, b=bubble):
+                    if tref[0] is not None:
+                        try:
+                            b.after_cancel(tref[0])
+                        except tk.TclError:
+                            pass
+                        tref[0] = None
+                    x.place(relx=1.0, rely=0.0, x=-4, y=2, anchor="ne")
+
+                def _hide_x(_e=None, x=del_lbl, tref=_hide_tid, b=bubble):
+                    if tref[0] is not None:
+                        try:
+                            b.after_cancel(tref[0])
+                        except tk.TclError:
+                            pass
+
+                    def _do_hide():
+                        tref[0] = None
+                        x.place_forget()
+
+                    tref[0] = b.after(100, _do_hide)
+
+                _bind_hover_bubble(bubble, _show_x, _hide_x)
+
+                dot_fg, dot_ch = FormalitesWidget._DOT.get(st, FormalitesWidget._DOT["none"])
+                col = tk.Frame(bubble.inner, bg=bubble_bg)
+                col.pack(anchor="center")
+                tk.Label(col, text=dot_ch, font=Fs["med"], bg=bubble_bg, fg=dot_fg).pack()
+                tk.Label(
+                    col,
+                    text=short_lbl,
+                    font=Fs["sm"],
+                    bg=bubble_bg,
+                    fg=C["fg"],
+                    justify="center",
+                    wraplength=108,
+                ).pack(pady=(2, 0))
+                tk.Label(
+                    col, text=ref_disp, font=Fs["sm"], bg=bubble_bg, fg=C["fg_m"], justify="center",
+                ).pack(pady=(2, 0))
+                tk.Label(
+                    col,
+                    text=style["status"],
+                    font=Fs["sm"],
+                    bg=bubble_bg,
+                    fg=style["fg"],
+                    justify="center",
+                ).pack(pady=(2, 0))
+                bubble.set_measure_target(col)
+                bubble.snap_circle()
+        else:
+            tk.Label(
+                fvi, text="Pas d’opération immobilière.", font=Fs["sm"],
+                bg=C["card"], fg=C["fg_l"],
+            ).pack(anchor="w", padx=12, pady=12)
+
+        tk.Label(right, text="COMMENTAIRES", font=Fs["bold"], bg=view_bg, fg=C["acc"]).pack(anchor="w", pady=(0, 8))
+        box = AppleCardFrame(right, bg=view_bg, card_bg=C["card"], radius=12, outline_color=C["brd"])
         box.pack(fill="both", expand=True, anchor="nw")
         box_inner = box.inner
         top = tk.Frame(box_inner, bg=C["row_h"], height=34)

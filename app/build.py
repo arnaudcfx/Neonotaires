@@ -15,7 +15,8 @@ import sys
 
 APP_NAME  = "GestionDossiers"
 MAIN      = "main.py"
-ICON_FILE = "icon.ico"   # optionnel — placer un fichier .ico ici avant de builder
+# Priorité : logo étude (PNG), sinon icon.ico pour Windows / PyInstaller.
+_ICON_CANDIDATES = ("neo-notaires-icon.png", "icon.ico")
 
 HERE    = os.path.dirname(os.path.abspath(__file__))
 ON_WIN  = platform.system() == "Windows"
@@ -31,9 +32,11 @@ def build():
         "--noconfirm",
     ]
 
-    icon = os.path.join(HERE, ICON_FILE)
-    if os.path.exists(icon):
-        cmd += [f"--icon={icon}"]
+    for name in _ICON_CANDIDATES:
+        icon = os.path.join(HERE, name)
+        if os.path.exists(icon):
+            cmd += [f"--icon={icon}"]
+            break
 
     cmd.append(MAIN)
 

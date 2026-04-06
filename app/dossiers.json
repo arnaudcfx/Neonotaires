@@ -13,10 +13,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -38,6 +34,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -70,10 +70,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -95,6 +91,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -127,10 +127,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -152,6 +148,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -184,10 +184,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -209,6 +205,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -241,10 +241,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -266,6 +262,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -298,10 +298,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -323,6 +319,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -355,10 +355,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -380,6 +376,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -412,10 +412,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -437,6 +433,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -468,15 +468,11 @@
       "operation_immo": true,
       "formalites": {
         "notifications_fiscales": {
-          "date": "11/11/11",
-          "renouvellement": "11/11/11"
-        },
-        "bdes": {
-          "date": "11/11/4444",
+          "date": "",
           "renouvellement": ""
         },
         "etat_hypothecaire": {
-          "date": "06/01/1997",
+          "date": "",
           "renouvellement": ""
         },
         "registre_des_gages": {
@@ -499,7 +495,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "syndic_avant_compromis": {
+        "bdes": {
           "date": "",
           "renouvellement": ""
         }
@@ -535,10 +531,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -563,11 +555,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "syndic_avant_compromis": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "renseignements_urbanistiques": {
+        "bdes": {
           "date": "",
           "renouvellement": ""
         }
@@ -592,10 +580,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -617,6 +601,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -649,10 +637,6 @@
           "date": "",
           "renouvellement": ""
         },
-        "bdes": {
-          "date": "",
-          "renouvellement": ""
-        },
         "etat_hypothecaire": {
           "date": "",
           "renouvellement": ""
@@ -674,6 +658,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
           "date": "",
           "renouvellement": ""
         },
@@ -708,29 +696,25 @@
       "id": "2bfc2fbd-8922-4aa1-8419-3b7627286d7b",
       "numero": "11-11-1111/111",
       "date_ouverture": "07/03/2026",
-      "etat": "Ouvert",
+      "etat": "Signé",
       "parties": "Arno",
       "objet": "Mandat hypothécaire",
       "operation_immo": true,
       "formalites": {
         "notifications_fiscales": {
-          "date": "04/0",
-          "renouvellement": ""
-        },
-        "bdes": {
-          "date": "40/01/01",
+          "date": "04/00/1444",
           "renouvellement": ""
         },
         "etat_hypothecaire": {
-          "date": "",
+          "date": "04/10/1010",
           "renouvellement": ""
         },
         "registre_des_gages": {
-          "date": "",
+          "date": "04/01/2028",
           "renouvellement": ""
         },
         "syndic_apres_compromis": {
-          "date": "",
+          "date": "40/04/2026",
           "renouvellement": ""
         },
         "syndic_apres_acte": {
@@ -743,6 +727,10 @@
         },
         "f_e149d726c399": {
           "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "40/01/01",
           "renouvellement": ""
         },
         "syndic_avant_compromis": {
