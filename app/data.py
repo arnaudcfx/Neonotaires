@@ -16,6 +16,7 @@ def _data_dir() -> str:
 
 DATA_FILE = os.path.join(_data_dir(), "dossiers.json")
 CUSTOM_FORMALITES_FILE = os.path.join(_data_dir(), "formalites_custom.json")
+DISABLED_FORMALITES_FILE = os.path.join(_data_dir(), "formalites_disabled.json")
 
 
 # ── Reference data ────────────────────────────────────────────────────────────
@@ -83,6 +84,31 @@ def _load_custom_formalites_raw() -> dict:
         return {}
 
 
+def _load_disabled_formalites() -> dict:
+    if not os.path.exists(DISABLED_FORMALITES_FILE):
+        return {}
+    try:
+        with open(DISABLED_FORMALITES_FILE, "r", encoding="utf-8") as fh:
+            raw = json.load(fh)
+        if isinstance(raw, dict):
+            out = {}
+            for key, entry in raw.items():
+                if isinstance(entry, dict):
+                    out[str(key)] = entry
+            return out
+        if isinstance(raw, list):
+            # Legacy format: list of keys
+            return {str(x): {} for x in raw if str(x).strip()}
+    except Exception:
+        pass
+    return {}
+
+
+def _save_disabled_formalites(defs: dict) -> None:
+    with open(DISABLED_FORMALITES_FILE, "w", encoding="utf-8") as fh:
+        json.dump(defs, fh, ensure_ascii=False, indent=2)
+
+
 def _custom_tuple_from_entry(entry: dict) -> tuple:
     label = (entry.get("label") or "").strip() or "Formalité"
     date_col = entry.get("date_column") or "Date de réalisation"
@@ -91,6 +117,19 @@ def _custom_tuple_from_entry(entry: dict) -> tuple:
     except (TypeError, ValueError):
         expiry = 365
     return (label, date_col, max(1, expiry))
+
+
+def _definition_for_key(key: str) -> Optional[tuple]:
+    if key in FORMALITES:
+        return FORMALITES[key]
+    raw = _load_custom_formalites_raw()
+    if key in raw and isinstance(raw[key], dict):
+        return _custom_tuple_from_entry(raw[key])
+    disabled = _load_disabled_formalites()
+    entry = disabled.get(key)
+    if isinstance(entry, dict) and entry:
+        return _custom_tuple_from_entry(entry)
+    return None
 
 
 def formalites_schema() -> dict:
@@ -102,6 +141,8 @@ def formalites_schema() -> dict:
         for key, entry in raw.items():
             if isinstance(entry, dict):
                 merged[key] = _custom_tuple_from_entry(entry)
+        for key in _load_disabled_formalites().keys():
+            merged.pop(key, None)
         _schema_cache = merged
     return _schema_cache
 
@@ -125,6 +166,10 @@ def add_custom_formalite(label: str, expiry_days: int = 365) -> str:
     }
     with open(CUSTOM_FORMALITES_FILE, "w", encoding="utf-8") as fh:
         json.dump(raw, fh, ensure_ascii=False, indent=2)
+    disabled = _load_disabled_formalites()
+    if key in disabled:
+        disabled.pop(key, None)
+        _save_disabled_formalites(disabled)
     invalidate_formalites_schema_cache()
     return key
 
@@ -134,17 +179,42 @@ def is_custom_formalite(key: str) -> bool:
 
 
 def remove_custom_formalite(key: str) -> bool:
-    """Remove a custom formalité definition. Returns True if removed."""
-    if key in FORMALITES:
+    """Backward-compatible alias for removing any formalité."""
+    return remove_formalite(key)
+
+
+def remove_formalite(key: str) -> bool:
+    """Disable built-ins or remove custom formalités from active schema."""
+    if not key:
         return False
+    changed = False
     raw = _load_custom_formalites_raw()
-    if key not in raw:
-        return False
-    raw.pop(key, None)
-    with open(CUSTOM_FORMALITES_FILE, "w", encoding="utf-8") as fh:
-        json.dump(raw, fh, ensure_ascii=False, indent=2)
-    invalidate_formalites_schema_cache()
-    return True
+    disabled = _load_disabled_formalites()
+    existing_def = _definition_for_key(key)
+    if key in raw:
+        entry = raw.pop(key, None)
+        with open(CUSTOM_FORMALITES_FILE, "w", encoding="utf-8") as fh:
+            json.dump(raw, fh, ensure_ascii=False, indent=2)
+        if isinstance(entry, dict):
+            disabled[key] = entry
+        changed = True
+    if key in FORMALITES and key not in disabled:
+        label, date_col, expiry_days = FORMALITES[key]
+        disabled[key] = {
+            "label": label,
+            "date_column": date_col,
+            "expiry_days": expiry_days,
+        }
+        changed = True
+    if key not in FORMALITES and key in disabled and key not in raw:
+        # keep disabled metadata for legacy dossiers when key is unknown now
+        if existing_def is None:
+            disabled.pop(key, None)
+        changed = True
+    if changed:
+        _save_disabled_formalites(disabled)
+        invalidate_formalites_schema_cache()
+    return changed
 
 
 # ── Helper: empty formalités dict ─────────────────────────────────────────────
@@ -156,7 +226,8 @@ def _fix_formalites(raw: dict) -> dict:
     if not isinstance(raw, dict):
         raw = {}
     out: dict = {}
-    for k in formalites_schema():
+    active = formalites_schema()
+    for k in active:
         if k in raw and isinstance(raw[k], dict):
             out[k] = {
                 "date": raw[k].get("date", "") or "",
@@ -164,7 +235,28 @@ def _fix_formalites(raw: dict) -> dict:
             }
         else:
             out[k] = {"date": "", "renouvellement": ""}
+    # Preserve legacy/disabled formalités for existing dossiers.
+    for k, val in raw.items():
+        if k not in out and isinstance(val, dict):
+            out[k] = {
+                "date": val.get("date", "") or "",
+                "renouvellement": val.get("renouvellement", "") or "",
+            }
     return out
+
+
+def formalites_schema_for_dossier(formalites: dict) -> dict:
+    """Schema for a dossier: active formalités + legacy disabled keys present."""
+    schema = dict(formalites_schema())
+    if not isinstance(formalites, dict):
+        return schema
+    for key in formalites.keys():
+        if key in schema:
+            continue
+        definition = _definition_for_key(key)
+        if definition is not None:
+            schema[key] = definition
+    return schema
 
 
 # ── Data model ────────────────────────────────────────────────────────────────
@@ -246,10 +338,10 @@ _STATUS_ORDER = ["none", "ok", "warn", "expired"]
 
 def formalite_status(key: str, form_data: dict) -> str:
     """Returns 'ok', 'warn', 'expired', or 'none'."""
-    schema = formalites_schema()
-    if key not in schema:
+    definition = _definition_for_key(key)
+    if definition is None:
         return "none"
-    _, _, expiry_days = schema[key]
+    _, _, expiry_days = definition
     ref = form_data.get("renouvellement") or form_data.get("date") or ""
     d = parse_date(ref)
     if d is None:
@@ -270,7 +362,7 @@ def worst_formalite_status(dossier: Dossier) -> str:
     if not dossier.operation_immo:
         return "none"
     worst = "none"
-    for key in formalites_schema():
+    for key in formalites_schema_for_dossier(dossier.formalites):
         s = formalite_status(key, dossier.formalites.get(key, {}))
         if _STATUS_ORDER.index(s) > _STATUS_ORDER.index(worst):
             worst = s

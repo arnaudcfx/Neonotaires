@@ -1,0 +1,8 @@
+{
+  "renseignements_urbanistiques": {},
+  "syndic_avant_compromis": {
+    "label": "Renseignement syndic avant compromis",
+    "date_column": "Date de réalisation",
+    "expiry_days": 180
+  }
+}

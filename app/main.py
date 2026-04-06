@@ -2,12 +2,34 @@
 Single scrollable card list: every dossier is fully visible and editable inline.
 """
 import tkinter as tk
+import os
+import json
 from datetime import date
 from tkinter import ttk, messagebox
 
 import data as D
 from detail import CreateDossierDialog, DossierCard, ScrollableFrame
-from theme import C, Fs
+from theme import C, Fs, apply_theme, current_theme_mode
+
+SETTINGS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
+
+
+def _load_theme_mode() -> str:
+    try:
+        with open(SETTINGS_FILE, "r", encoding="utf-8") as fh:
+            raw = json.load(fh)
+        mode = str(raw.get("theme_mode", "dark"))
+        return mode if mode in ("dark", "light") else "dark"
+    except Exception:
+        return "dark"
+
+
+def _save_theme_mode(mode: str) -> None:
+    try:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as fh:
+            json.dump({"theme_mode": mode}, fh, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 
 # ── TTK style ─────────────────────────────────────────────────────────────────
@@ -36,6 +58,7 @@ def _configure_styles(root: tk.Tk):
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
+        self._theme_mode = apply_theme(_load_theme_mode())
         self.title("Gestion des Dossiers — Étude Notariale")
         self.configure(bg=C["bg"])
         self.minsize(900, 560)
@@ -55,6 +78,8 @@ class App(tk.Tk):
         # Liste / rail : actifs | signes | surveiller | corbeille
         self._liste_cat: str = "actifs"
         self._rail_rows: dict[str, dict] = {}
+        self._settings_win: tk.Toplevel | None = None
+        self._theme_mode = current_theme_mode()
 
         self._build()
         self._rebuild_cards()
@@ -76,10 +101,10 @@ class App(tk.Tk):
         brand = tk.Frame(hdr, bg=C["hdr"])
         brand.place(relx=0.5, rely=0.5, anchor="center")
         tk.Label(brand, text="NEONOTAIRES", font=Fs["xl"],
-                 bg=C["hdr"], fg="#D4AF37").pack()
-        tk.Frame(brand, bg="#B49020", height=1, width=170).pack(pady=(6, 4))
+                 bg=C["hdr"], fg=C["acc"]).pack()
+        tk.Frame(brand, bg=C["acc_h"], height=1, width=170).pack(pady=(6, 4))
         tk.Label(brand, text="HERSTAL | LIÈGE", font=Fs["sm"],
-                 bg=C["hdr"], fg="#E5C77A").pack()
+                 bg=C["hdr"], fg=C["fg_m"]).pack()
 
         # Left: app title
         left = tk.Frame(hdr, bg=C["hdr"])
@@ -96,6 +121,12 @@ class App(tk.Tk):
         today = __import__("datetime").date.today()
         right = tk.Frame(hdr, bg=C["hdr"])
         right.pack(side="right", padx=32)
+        tk.Label(
+            right, text="⚙", font=Fs["mbold"], bg=C["hdr"], fg=C["fg_m"], cursor="hand2",
+        ).pack(anchor="e", pady=(2, 4))
+        right.winfo_children()[-1].bind("<Button-1>", lambda _e: self._open_settings())
+        right.winfo_children()[-1].bind("<Enter>", lambda _e, w=right.winfo_children()[-1]: w.configure(fg=C["acc"]))
+        right.winfo_children()[-1].bind("<Leave>", lambda _e, w=right.winfo_children()[-1]: w.configure(fg=C["fg_m"]))
         tk.Label(
             right, text=f"{today.day} {_MOIS[today.month]} {today.year}",
             font=Fs["sm"], bg=C["hdr"], fg=C["hdr_fg"]
@@ -470,6 +501,66 @@ class App(tk.Tk):
         if alerts:
             base += f"  ·  ⚠ {alerts} formalité{'s' if alerts != 1 else ''} à surveiller"
         self._status_lbl.configure(text=base + (f"  ·  {msg}" if msg else ""))
+
+    def _open_settings(self):
+        if self._settings_win and self._settings_win.winfo_exists():
+            self._settings_win.focus_force()
+            return
+        win = tk.Toplevel(self)
+        self._settings_win = win
+        win.title("Paramètres")
+        win.transient(self)
+        win.resizable(False, False)
+        win.configure(bg=C["card"])
+        win.geometry("+%d+%d" % (self.winfo_rootx() + 100, self.winfo_rooty() + 120))
+
+        fr = tk.Frame(win, bg=C["card"], padx=16, pady=14)
+        fr.pack(fill="both", expand=True)
+        tk.Label(fr, text="Paramètres", font=Fs["sec"], bg=C["card"], fg=C["acc"]).pack(anchor="w")
+        tk.Label(fr, text="Apparence", font=Fs["bold"], bg=C["card"], fg=C["fg_m"]).pack(anchor="w", pady=(12, 6))
+
+        mode_var = tk.StringVar(value=self._theme_mode)
+
+        def _set_mode():
+            self._apply_theme_mode(mode_var.get())
+            if win.winfo_exists():
+                win.destroy()
+
+        opts = [
+            ("dark", "Dark mode"),
+            ("light", "Light mode"),
+        ]
+        for val, txt in opts:
+            rb = tk.Radiobutton(
+                fr, text=txt, value=val, variable=mode_var,
+                bg=C["card"], fg=C["fg"], selectcolor=C["acc_l"],
+                activebackground=C["card"], activeforeground=C["fg"],
+                anchor="w", relief="flat", highlightthickness=0,
+            )
+            rb.pack(fill="x", anchor="w", pady=2)
+
+        tk.Button(
+            fr, text="Appliquer", command=_set_mode, cursor="hand2",
+            bg=C["acc"], fg=C["btn_on_acc"], activebackground=C["acc_h"], activeforeground=C["btn_on_acc"],
+            relief="flat", padx=12, pady=6,
+        ).pack(anchor="e", pady=(12, 0))
+
+    def _apply_theme_mode(self, mode: str):
+        if mode not in ("dark", "light"):
+            return
+        if mode == self._theme_mode:
+            _save_theme_mode(mode)
+            return
+        self._theme_mode = apply_theme(mode)
+        _save_theme_mode(self._theme_mode)
+        _configure_styles(self)
+        for child in self.winfo_children():
+            child.destroy()
+        self.configure(bg=C["bg"])
+        self._sort_hdr_lbls = {}
+        self._rail_rows = {}
+        self._build()
+        self._rebuild_cards()
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 

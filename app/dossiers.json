@@ -21,15 +21,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -48,14 +40,22 @@
         "f_e149d726c399": {
           "date": "",
           "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
         }
       },
       "date_limite": "",
       "date_signature": "",
       "taches": [],
       "commentaires": "",
-      "supprime": false,
-      "date_suppression": ""
+      "supprime": true,
+      "date_suppression": "06/04/2026"
     },
     {
       "id": "a11105ee-effd-437e-9d37-5e5c4da5e917",
@@ -78,15 +78,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -103,6 +95,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -135,15 +135,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -160,6 +152,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -192,15 +192,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -217,6 +209,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -249,15 +249,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -274,6 +266,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -306,15 +306,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -331,6 +323,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -363,15 +363,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -388,6 +380,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -420,15 +420,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -445,6 +437,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         }
@@ -483,15 +479,7 @@
           "date": "06/01/1997",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -508,6 +496,10 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         }
@@ -551,15 +543,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -576,6 +560,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -608,15 +600,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -635,6 +619,14 @@
         "f_e149d726c399": {
           "date": "",
           "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
         }
       },
       "date_limite": "08/03/2026",
@@ -648,7 +640,7 @@
       "id": "765ca379-5974-4932-bddf-5e45ce15bf21",
       "numero": "22-22-2222/222",
       "date_ouverture": "07/03/2026",
-      "etat": "Signé",
+      "etat": "Ouvert",
       "parties": "Lily",
       "objet": "Bail à ferme",
       "operation_immo": false,
@@ -665,15 +657,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -690,6 +674,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }
@@ -733,15 +725,7 @@
           "date": "",
           "renouvellement": ""
         },
-        "renseignements_urbanistiques": {
-          "date": "",
-          "renouvellement": ""
-        },
         "registre_des_gages": {
-          "date": "",
-          "renouvellement": ""
-        },
-        "syndic_avant_compromis": {
           "date": "",
           "renouvellement": ""
         },
@@ -758,6 +742,14 @@
           "renouvellement": ""
         },
         "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
           "date": "",
           "renouvellement": ""
         }

@@ -13,7 +13,7 @@ from tkinter import ttk, messagebox
 from datetime import date
 
 import data as D
-from theme import C, Fs, STATUS
+from theme import C, Fs, STATUS, current_theme_mode
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -183,21 +183,13 @@ class TrashIconButton(tk.Canvas):
         bg = parent.cget("bg")
         tk.Canvas.__init__(self, parent, width=size, height=size, bg=bg, highlightthickness=0, cursor="hand2", **kw)
         self.command = command
-        pad = 3
-        self._base_fill = ""  # transparent
-        self._hl_fill = "#010101"  # hover: nearly transparent, a bit light
-        self._rid = _trash_round_rect(
-            self, pad, pad, size - pad, size - pad, 10, outline=C["brd"], width=1,
-        )
         cx, cy = size // 2, size // 2
         self._icon = self.create_text(
             cx, cy, text="\U0001F5D1", anchor="center",
             font=("Segoe UI Emoji", 15), fill="#FFFFFF",
         )
-        self.tag_bind(self._rid, "<Button-1>", lambda _e: self.command())
         self.tag_bind(self._icon, "<Button-1>", lambda _e: self.command())
-        self.bind("<Enter>", lambda _e: self.itemconfig(self._rid, fill=self._hl_fill))
-        self.bind("<Leave>", lambda _e: self.itemconfig(self._rid, fill=self._base_fill))
+        self.bind("<Button-1>", lambda _e: self.command())
 
 
 class RoundedChip(tk.Canvas):
@@ -268,8 +260,10 @@ class AppleCardFrame(tk.Frame):
         return self.canvas.create_polygon(points, **kwargs, smooth=True)
 
 class RoundedEntry(tk.Frame):
-    def __init__(self, parent, textvariable=None, font=None, width=24, bg=C["inp_bg"], fg=C["fg"], radius=16, placeholder=""):
+    def __init__(self, parent, textvariable=None, font=None, width=24, bg=None, fg=None, radius=16, placeholder=""):
         tk.Frame.__init__(self, parent, bg=parent.cget("bg"))
+        bg = C["inp_bg"] if bg is None else bg
+        fg = C["fg"] if fg is None else fg
         self.canvas = tk.Canvas(self, bg=parent.cget("bg"), highlightthickness=0, height=36)
         self.canvas.pack(fill="x", expand=True)
         self.canvas.bind("<Configure>", self._on_resize)
@@ -516,7 +510,7 @@ class FormalitesWidget(tk.Frame):
         self.columnconfigure(3, weight=1)
         self.columnconfigure(4, minsize=32)
 
-        schema = D.formalites_schema()
+        schema = D.formalites_schema_for_dossier(self._data)
         last_row = 0
         for r, (key, (label, _, _)) in enumerate(schema.items(), start=1):
             last_row = r
@@ -540,28 +534,27 @@ class FormalitesWidget(tk.Frame):
             re.set_value(self._data.get(key, {}).get("renouvellement", ""))
             self._apply_row_style(status, rbg, lbl, de, re, dot)
 
-            if D.is_custom_formalite(key):
-                del_lbl = tk.Label(
-                    self, text="✕", font=Fs["sm"], bg=rbg, fg=C["fg_l"],
-                    cursor="hand2", padx=6, pady=2,
+            del_lbl = tk.Label(
+                self, text="✕", font=Fs["sm"], bg=rbg, fg=C["fg_l"],
+                cursor="hand2", padx=6, pady=2,
+            )
+            del_lbl.grid(row=r, column=4, sticky="e", padx=(8, 2), pady=4)
+            del_lbl.bind("<Enter>", lambda _e, w=del_lbl: w.configure(fg=C["err"]))
+            del_lbl.bind("<Leave>", lambda _e, w=del_lbl: w.configure(fg=C["fg_l"]))
+
+            def _remove(k=key):
+                ok = messagebox.askyesno(
+                    "Supprimer la formalité",
+                    "Supprimer cette formalité ?\n\n"
+                    "Elle sera retirée de tous les nouveaux dossiers.",
+                    parent=self.winfo_toplevel(),
                 )
-                del_lbl.grid(row=r, column=4, sticky="e", padx=(8, 2), pady=4)
-                del_lbl.bind("<Enter>", lambda _e, w=del_lbl: w.configure(fg=C["err"]))
-                del_lbl.bind("<Leave>", lambda _e, w=del_lbl: w.configure(fg=C["fg_l"]))
+                if not ok:
+                    return
+                if D.remove_formalite(k) and self._on_schema_change:
+                    self._on_schema_change()
 
-                def _remove(k=key):
-                    ok = messagebox.askyesno(
-                        "Supprimer la formalité",
-                        "Supprimer cette formalité personnalisée ?\n\n"
-                        "Elle sera retirée de tous les dossiers.",
-                        parent=self.winfo_toplevel(),
-                    )
-                    if not ok:
-                        return
-                    if D.remove_custom_formalite(k) and self._on_schema_change:
-                        self._on_schema_change()
-
-                del_lbl.bind("<Button-1>", lambda _e, fn=_remove: fn())
+            del_lbl.bind("<Button-1>", lambda _e, fn=_remove: fn())
 
             def _make_upd(k, d_e, r_e, dot_lbl, label_lbl, base):
                 def _upd(*_):
@@ -1050,7 +1043,7 @@ class DossierCard(AppleCardFrame):
             tk.Frame(table, bg=C["brd"], height=1).grid(row=1, column=0, columnspan=3, sticky="ew", padx=0, pady=0)
 
             r = 2
-            for key, (label, _, _) in D.formalites_schema().items():
+            for key, (label, _, _) in D.formalites_schema_for_dossier(d.formalites).items():
                 form = d.formalites.get(key, {})
                 ref = form.get("renouvellement") or form.get("date") or "—"
                 st = D.formalite_status(key, form)
