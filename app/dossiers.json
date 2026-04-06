@@ -1,0 +1,773 @@
+{
+  "dossiers": [
+    {
+      "id": "d9434d0d-9461-4969-8904-d023dd13df77",
+      "numero": "14-85",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Superficie",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "a11105ee-effd-437e-9d37-5e5c4da5e917",
+      "numero": "12-65",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Bail à ferme",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "d490be34-a909-44f1-af61-156141e51910",
+      "numero": "12-5",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Divorce consentement mutuel",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "cb40adea-bc21-46dd-8f51-28f4de4a11b7",
+      "numero": "44-55-444",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Cession de droit indivis",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "7a28908b-3de2-4ba9-842e-86240dddae64",
+      "numero": "14-4",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "9ddcfc45-6268-4fde-ae75-5e18a95db87f",
+      "numero": "12",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Autre",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "22a821b5-8d76-4316-80a5-30fc2448fccc",
+      "numero": "44",
+      "date_ouverture": "06/04/2026",
+      "etat": "Ouvert",
+      "parties": "ar",
+      "objet": "Bail commercial",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "bdd77fdf-0d77-4713-b4a8-b721364a893a",
+      "numero": "15-01-0404/041",
+      "date_ouverture": "07/03/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Divorce consentement mutuel",
+      "operation_immo": true,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "01/20/1000",
+      "date_signature": "01/0",
+      "taches": [
+        {
+          "texte": "ml",
+          "cochee": false,
+          "date_cochee": ""
+        }
+      ],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "3afe51d4-cc1c-4ee5-8190-1d55036e072e",
+      "numero": "44-44-4444",
+      "date_ouverture": "07/04/2026",
+      "etat": "Ouvert",
+      "parties": "",
+      "objet": "Cession de droit indivis",
+      "operation_immo": true,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "11/11/11",
+          "renouvellement": "11/11/11"
+        },
+        "bdes": {
+          "date": "11/11/4444",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "06/01/1997",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "",
+      "date_signature": "40",
+      "taches": [
+        {
+          "texte": "test",
+          "cochee": true,
+          "date_cochee": "07/03/2026"
+        },
+        {
+          "texte": "pe*",
+          "cochee": true,
+          "date_cochee": "07/03/2026"
+        }
+      ],
+      "commentaires": "kkkkk",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "e9f493e4-61ab-459b-98f4-9e814e8d50aa",
+      "numero": "33-33-3333/332",
+      "date_ouverture": "07/03/2026",
+      "etat": "Ouvert",
+      "parties": "Flwoot",
+      "objet": "Divorce consentement mutuel",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "20/02/2026",
+      "date_signature": "05/06/2030",
+      "taches": [],
+      "commentaires": "t",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "71eb9493-3ce9-4c9f-8c02-b59204cffeb3",
+      "numero": "99-99-9999/999",
+      "date_ouverture": "07/03/2026",
+      "etat": "En dormance",
+      "parties": "Boubou",
+      "objet": "Autre",
+      "operation_immo": true,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "08/03/2026",
+      "date_signature": "",
+      "taches": [],
+      "commentaires": "",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "765ca379-5974-4932-bddf-5e45ce15bf21",
+      "numero": "22-22-2222/222",
+      "date_ouverture": "07/03/2026",
+      "etat": "Signé",
+      "parties": "Lily",
+      "objet": "Bail à ferme",
+      "operation_immo": false,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "04/10",
+      "date_signature": "04/00/00",
+      "taches": [
+        {
+          "texte": "m",
+          "cochee": true,
+          "date_cochee": "07/03/2026"
+        },
+        {
+          "texte": "ù",
+          "cochee": true,
+          "date_cochee": "07/03/2026"
+        }
+      ],
+      "commentaires": "manger",
+      "supprime": false,
+      "date_suppression": ""
+    },
+    {
+      "id": "2bfc2fbd-8922-4aa1-8419-3b7627286d7b",
+      "numero": "11-11-1111/111",
+      "date_ouverture": "07/03/2026",
+      "etat": "Ouvert",
+      "parties": "Arno",
+      "objet": "Mandat hypothécaire",
+      "operation_immo": true,
+      "formalites": {
+        "notifications_fiscales": {
+          "date": "04/0",
+          "renouvellement": ""
+        },
+        "bdes": {
+          "date": "40/01/01",
+          "renouvellement": ""
+        },
+        "etat_hypothecaire": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "renseignements_urbanistiques": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "registre_des_gages": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_avant_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_compromis": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "syndic_apres_acte": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_206408a4b8da": {
+          "date": "",
+          "renouvellement": ""
+        },
+        "f_e149d726c399": {
+          "date": "",
+          "renouvellement": ""
+        }
+      },
+      "date_limite": "07/03/2027",
+      "date_signature": "08/03/2027",
+      "taches": [],
+      "commentaires": "Love you",
+      "supprime": false,
+      "date_suppression": ""
+    }
+  ]
+}

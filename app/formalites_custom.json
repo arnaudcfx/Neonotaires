@@ -1,0 +1,12 @@
+{
+  "f_206408a4b8da": {
+    "label": "m",
+    "date_column": "Date de réalisation",
+    "expiry_days": 365
+  },
+  "f_e149d726c399": {
+    "label": "test",
+    "date_column": "Date de réalisation",
+    "expiry_days": 365
+  }
+}
