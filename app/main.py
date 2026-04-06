@@ -3,6 +3,7 @@ Single scrollable card list: every dossier is fully visible and editable inline.
 """
 import tkinter as tk
 import os
+import sys
 import json
 from datetime import date
 from tkinter import ttk, messagebox
@@ -13,7 +14,80 @@ from theme import C, Fs, apply_theme, current_theme_mode
 
 _APP_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_FILE = os.path.join(_APP_DIR, "settings.json")
-APP_ICON_PNG = os.path.join(_APP_DIR, "neo-notaires-icon.png")
+# Dock GNOME / KDE : doit correspondre à StartupWMClass dans le .desktop (voir build.py).
+_APP_WM_CLASS = "GestionDossiers"
+
+
+def _first_existing_asset(*names: str) -> str:
+    """Fichier d’assets (icône) : bundle PyInstaller, dossier de l’exe, puis dev."""
+    for name in names:
+        seq: list[str] = []
+        if getattr(sys, "frozen", False):
+            meipass = getattr(sys, "_MEIPASS", None)
+            if meipass:
+                seq.append(os.path.join(meipass, name))
+            seq.append(os.path.join(os.path.dirname(os.path.abspath(sys.executable)), name))
+        seq.append(os.path.join(_APP_DIR, name))
+        for p in seq:
+            if os.path.isfile(p):
+                return p
+    return ""
+
+
+def _apply_window_icon(root: tk.Tk) -> list:
+    """Retient une liste de PhotoImage (toutes les tailles) pour éviter le GC.
+    Linux : plusieurs tailles pour iconphoto ; Wayland ignore souvent iconphoto → utiliser le .desktop du build."""
+    png = _first_existing_asset("neo-notaires-icon.png")
+    ico = _first_existing_asset("neo-notaires-icon.ico", "icon.ico")
+
+    if ico and sys.platform == "win32":
+        try:
+            root.iconbitmap(default=ico)
+        except tk.TclError:
+            pass
+
+    def _pil_iconphoto_multi(path: str) -> list:
+        from PIL import Image, ImageTk
+
+        im = Image.open(path)
+        if im.mode not in ("RGB", "RGBA"):
+            im = im.convert("RGBA")
+        out: list = []
+        for s in (16, 24, 32, 48, 64, 128):
+            layer = im.copy()
+            resample = getattr(Image, "Resampling", Image).LANCZOS
+            layer.thumbnail((s, s), resample)
+            out.append(ImageTk.PhotoImage(layer))
+        if out:
+            root.iconphoto(True, *out)
+        return out
+
+    if png:
+        try:
+            mrefs = _pil_iconphoto_multi(png)
+            if mrefs:
+                return mrefs
+        except Exception:
+            pass
+        try:
+            r = tk.PhotoImage(file=png)
+            root.iconphoto(True, r)
+            return [r]
+        except tk.TclError:
+            pass
+
+    if ico:
+        try:
+            mrefs = _pil_iconphoto_multi(ico)
+            if mrefs:
+                return mrefs
+        except Exception:
+            if sys.platform != "win32":
+                try:
+                    root.iconbitmap(default=ico)
+                except tk.TclError:
+                    pass
+    return []
 
 
 def _load_theme_mode() -> str:
@@ -60,19 +134,22 @@ def _configure_styles(root: tk.Tk):
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
+        # Évite la classe X11 « Tk » → icône générique (engrenage) sous GNOME / docks.
+        try:
+            self.tk.call("wm", "class", self._w, _APP_WM_CLASS, _APP_WM_CLASS)
+        except tk.TclError:
+            pass
+
         self._theme_mode = apply_theme(_load_theme_mode())
         self.title("Gestion des dossiers — Étude Notariale")
         self.configure(bg=C["bg"])
         self.minsize(900, 560)
-        self._app_icon_img = None
-        if os.path.isfile(APP_ICON_PNG):
-            try:
-                self._app_icon_img = tk.PhotoImage(file=APP_ICON_PNG)
-                self.iconphoto(True, self._app_icon_img)
-            except tk.TclError:
-                self._app_icon_img = None
+        self._app_icon_imgs: list = _apply_window_icon(self)
 
         self._dossiers: list[D.Dossier] = D.load()
+        self._startup_auto_purge_count = D.purge_corbeille_expired(self._dossiers)
+        if self._startup_auto_purge_count:
+            D.save(self._dossiers)
         _configure_styles(self)
 
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
@@ -94,6 +171,37 @@ class App(tk.Tk):
 
         self._build()
         self._rebuild_cards()
+        if self._startup_auto_purge_count:
+            self._update_status(
+                f"{self._startup_auto_purge_count} dossier(s) effacé(s) automatiquement "
+                f"(corbeille ≥ {D.CORBEILLE_RETENTION_DAYS} j.).",
+            )
+        self.after(3_600_000, self._tick_corbeille_auto_purge)
+
+        if sys.platform.startswith("linux") and self._app_icon_imgs:
+            # Wayland / certains WM n’appliquent iconphoto qu’après réalisation de la fenêtre.
+            self.after(300, self._linux_reapply_window_icon)
+
+    def _linux_reapply_window_icon(self):
+        if not self._app_icon_imgs:
+            return
+        try:
+            self.iconphoto(True, *self._app_icon_imgs)
+        except tk.TclError:
+            pass
+
+    def _tick_corbeille_auto_purge(self):
+        try:
+            n = D.purge_corbeille_expired(self._dossiers)
+            if n:
+                D.save(self._dossiers)
+                self._rebuild_cards()
+                self._update_rail_counts()
+                self._update_status(
+                    f"{n} dossier(s) effacé(s) (corbeille ≥ {D.CORBEILLE_RETENTION_DAYS} j.).",
+                )
+        finally:
+            self.after(3_600_000, self._tick_corbeille_auto_purge)
 
     # ── Build UI ──────────────────────────────────────────────────────────────
 
@@ -235,7 +343,7 @@ class App(tk.Tk):
             ("actifs", "En cours", "Dossiers actifs (hors corbeille)"),
             ("signes", "Signés", "État « Signé » uniquement"),
             ("surveiller", "À surveiller", "Formalités urgentes ou expirées"),
-            ("corbeille", "Corbeille", "Supprimés — récupérables"),
+            ("corbeille", "Corbeille", f"Supprimés — effacement auto après {D.CORBEILLE_RETENTION_DAYS} j."),
         ]
         for key, title, subtitle in cats:
             block = tk.Frame(inner, bg=C["hdr"], cursor="hand2", pady=6)
@@ -278,7 +386,10 @@ class App(tk.Tk):
         tk.Frame(inner, bg=C["hdr"], height=12).pack()
         tk.Label(
             inner,
-            text="L’icône corbeille sur une fiche envoie le dossier ici sans effacement définitif.",
+            text=(
+                f"L’icône corbeille envoie le dossier ici. "
+                f"Effacement définitif automatique après {D.CORBEILLE_RETENTION_DAYS} jours en corbeille."
+            ),
             font=Fs["sm"], bg=C["hdr"], fg=C["fg_m"], anchor="w", justify="left", wraplength=220,
         ).pack(fill="x")
 

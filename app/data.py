@@ -15,6 +15,9 @@ def _data_dir() -> str:
     return os.path.dirname(os.path.abspath(__file__))
 
 DATA_FILE = os.path.join(_data_dir(), "dossiers.json")
+
+# Dossiers en corbeille : effacement définitif automatique après ce nombre de jours (date de mise en corbeille).
+CORBEILLE_RETENTION_DAYS = 30
 CUSTOM_FORMALITES_FILE = os.path.join(_data_dir(), "formalites_custom.json")
 DISABLED_FORMALITES_FILE = os.path.join(_data_dir(), "formalites_disabled.json")
 
@@ -313,6 +316,34 @@ def save(dossiers: List[Dossier]) -> None:
     payload = {"dossiers": [asdict(d) for d in dossiers]}
     with open(DATA_FILE, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
+
+
+def _trash_ready_for_auto_purge(d: Dossier, today: date) -> bool:
+    if not d.supprime:
+        return False
+    ds = parse_date(d.date_suppression)
+    if ds is None:
+        return False
+    return (today - ds).days >= CORBEILLE_RETENTION_DAYS
+
+
+def purge_corbeille_expired(dossiers: List[Dossier]) -> int:
+    """Supprime définitivement les dossiers en corbeille depuis au moins CORBEILLE_RETENTION_DAYS. Modifie la liste sur place."""
+    today = date.today()
+    n_before = len(dossiers)
+    dossiers[:] = [d for d in dossiers if not _trash_ready_for_auto_purge(d, today)]
+    return n_before - len(dossiers)
+
+
+def corbeille_days_remaining(d: Dossier, today: Optional[date] = None) -> Optional[int]:
+    """Jours restants avant effacement auto (0 = dernier jour). None si pas en corbeille ou date invalide."""
+    if not d.supprime:
+        return None
+    ds = parse_date(d.date_suppression)
+    if ds is None:
+        return None
+    today = today or date.today()
+    return max(0, CORBEILLE_RETENTION_DAYS - (today - ds).days)
 
 
 # ── Date helpers ──────────────────────────────────────────────────────────────

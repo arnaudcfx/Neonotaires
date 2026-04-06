@@ -1080,6 +1080,14 @@ class DossierCard(AppleCardFrame):
         ]
         if d.supprime and (d.date_suppression or "").strip():
             meta_parts.append(f"Corbeille depuis le {d.date_suppression}")
+            rem = D.corbeille_days_remaining(d)
+            if rem is not None:
+                if rem <= 0:
+                    meta_parts.append("Effacement automatique imminent")
+                elif rem == 1:
+                    meta_parts.append("Effacement automatique dans 1 jour")
+                else:
+                    meta_parts.append(f"Effacement automatique dans {rem} jours")
         meta_text = "  |  ".join(meta_parts)
         if len(meta_text) > 240:
             meta_text = meta_text[:237] + "…"
